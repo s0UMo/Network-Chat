@@ -1,184 +1,108 @@
-# Local Network Chat Application
+# Network Chat
 
-A real-time chat application that works across your local network, allowing multiple users to chat with each other in real-time.
-
-## 🚀 Features
-
-- **Real-time messaging** across local network
-- **User authentication** with secure password hashing
-- **Online user tracking** - see who's currently active
-- **Dark/Light theme** support
-- **Responsive design** for desktop and mobile
-- **Automatic fallback** to local mode if server unavailable
-- **No bots or fake users** - only real people
-
-## 📋 Prerequisites
-
-- **Node.js** (version 14 or higher)
-- **npm** (comes with Node.js)
-
-## 🛠️ Installation & Setup
-
-### Step 1: Download Files
-Save all the provided files in the same directory:
-```
-your-chat-folder/
-├── server.js
-├── package.json
-├── index.html
-├── styles.css
-├── script.js
-└── README.md
-```
-
-### Step 2: Install Dependencies
-Open terminal/command prompt in your project folder and run:
-```bash
-npm install
-```
-
-### Step 3: Start the Server
-```bash
-npm start
-```
-
-You should see output like:
-```
-🚀 Local Network Chat Server Started!
-📍 Server running on http://0.0.0.0:3000
-🌐 Network access: http://[YOUR_IP]:3000
-
-📡 Available network interfaces:
-   WiFi: http://192.168.1.100:3000
-   Ethernet: http://192.168.1.101:3000
-```
-
-### Step 4: Connect from Other Devices
-Share the IP address shown in the terminal with other users on your network. They can access the chat by opening their browser and going to:
-```
-http://192.168.1.100:3000
-```
-(Replace with your actual IP address)
-
-## 🌐 How to Use
-
-### For Users:
-1. **Register** a new account or **Login** with existing credentials
-2. **Start chatting** - messages appear in real-time for all users
-3. **See online users** in the sidebar
-4. **Toggle themes** between light and dark mode
-5. **Update profile** in settings page
-
-### For Administrators:
-- View server status: `http://your-ip:3000/api/status`
-- View statistics: `http://your-ip:3000/api/stats`
-- Monitor terminal for connection logs
-
-## 🔧 Configuration
-
-### Change Server Port
-```bash
-PORT=8080 npm start
-```
-
-### Enable Development Mode (auto-restart)
-```bash
-npm run dev
-```
-
-## 📱 Device Compatibility
-
-- **Desktop browsers**: Chrome, Firefox, Safari, Edge
-- **Mobile browsers**: iOS Safari, Android Chrome
-- **Tablets**: Full responsive support
-
-## 🔒 Security Features
-
-- **Password hashing** using bcrypt
-- **Input validation** on both client and server
-- **XSS protection** with HTML escaping
-- **Connection authentication** required for messaging
-
-## 🔧 Troubleshooting
-
-### Chat Not Showing on Other Devices
-1. **Check server is running**: Make sure you see "🚀 Local Network Chat Server Started!" in terminal
-2. **Verify IP address**: Use the IP address shown in terminal, not localhost
-3. **Check firewall**: Ensure port 3000 is not blocked by firewall
-4. **Network connectivity**: Make sure all devices are on the same WiFi/network
-5. **Browser cache**: Try refreshing the page or opening in incognito mode
-
-### Connection Issues
-- **Status indicator**: Look for 🟢 Online or 🔴 Offline in the header
-- **Reconnect**: The app automatically attempts to reconnect
-- **Local mode**: If network fails, chat works locally with stored messages
-
-### Message Not Sending
-- **Check connection**: Ensure you see "🟢 Online" status
-- **Refresh page**: Try refreshing if connection seems stuck
-- **Clear browser data**: Clear cache and cookies if issues persist
-
-## 🚨 Troubleshooting
-
-### "Server not available" message
-- Check if Node.js server is running
-- Verify the correct IP address and port
-- Ensure devices are on the same network
-- Check firewall settings
-
-### Can't connect from other devices
-- Make sure server is bound to `0.0.0.0` not `localhost`
-- Check your router/firewall settings
-- Verify the IP address is correct
-- Try different port if 3000 is blocked
-
-### Messages not appearing
-- Refresh the browser page
-- Check browser console for errors
-- Verify WebSocket connection in Network tab
-
-## 💡 Tips
-
-- **Find your IP address**:
-  - Windows: `ipconfig`
-  - Mac/Linux: `ifconfig` or `ip addr show`
-  
-- **Share connection easily**: Use QR code generators with your IP address
-
-- **Mobile access**: Bookmark the URL on mobile devices for easy access
-
-## 🔄 Fallback Mode
-
-If the server is unavailable, the app automatically falls back to local mode where:
-- Users can still use the interface
-- Messages are stored locally
-- Only current user appears online
-- Data is device-specific
-
-## 🛑 Stopping the Server
-
-Press `Ctrl+C` in the terminal where the server is running.
-
-## 📊 Server API Endpoints
-
-- `GET /api/status` - Server status and basic stats
-- `GET /api/stats` - Detailed statistics and recent messages
-
-## ⚡ Performance
-
-- Supports up to 100+ concurrent users
-- Message history limited to 1000 messages (configurable)
-- Automatic memory management
-- Graceful connection handling
-
-## 🤝 Contributing
-
-This is a local network application. Modify the code as needed for your specific requirements.
-
-## 📄 License
-
-MIT License - feel free to modify and distribute.
+A premium real-time chat application built with **React (Vite) + Tailwind CSS v4** on the frontend, and a **Node.js Express + Socket.io** backend. Features a sleek 3-column responsive dashboard with custom themes, secure markdown rendering, and administrative room controls.
 
 ---
 
-**Enjoy your local network chat! 🎉**
+## 🚀 Features
+
+- **3-Column Dashboard UI:**
+  - *Column 1 (Left Navigation):* Narrow icons-only sidebar for user profiles, navigation tabs, and session controls.
+  - *Column 2 (Middle Users):* Dynamic list tracking active online users on the network.
+  - *Column 3 (Right Panel):* Muted slate/indigo message stream and inline settings panel.
+- **Secure Markdown Formatting:** Native support for bold, italics, links, lists, inline code, and code blocks using `marked` with strict XSS sanitization.
+- **Administrative Utilities:** Pre-seeded `admin` credentials to wipe room logs, plus automated backend cleanup when the room becomes empty.
+- **Session Control ("Remember me"):** Configure whether to save cookies/session details persistently (`localStorage`) or wipe details on browser tab close (`sessionStorage`).
+- **Offline Local Mode:** Seamless fallback to device-specific `localStorage` chat logs and credentials if network server connectivity is lost.
+
+---
+
+## 🛠️ Project Structure
+
+```
+Network-Chat/
+├── server.js               # Node.js Express & Socket.io server
+├── Dockerfile              # Docker configuration for cloud deployment (e.g. Hugging Face Spaces)
+├── package.json            # Root tasks and package definitions
+├── README.md               # Project documentation
+└── client/                 # React frontend application
+    ├── index.html          # Frontend page entrypoint
+    ├── vite.config.js      # Vite compilation configurations
+    ├── src/
+    │   ├── main.jsx        # React root initializer
+    │   ├── App.jsx         # App state manager & websocket client
+    │   ├── index.css       # Tailwind stylesheet & custom variables
+    │   └── components/     # UI rendering components (ChatPage, HeroPage, SettingsPage, Toast)
+    └── package.json        # Frontend dependencies
+```
+
+---
+
+## 📋 Pre-seeded Admin Credentials
+
+Logging in with the admin account activates special chat controls:
+- **Username:** `admin`
+- **Password:** `admin123`
+
+*When logged in, a **Reset Chat** button appears in the main header to clear message history. This account cannot be hijacked as registering the username `admin` is blocked by the server.*
+
+---
+
+## 💻 Local Installation & Setup
+
+### Step 1: Install Dependencies
+Open a terminal in the root directory and install packages for both the server and client:
+```bash
+npm run install-all
+```
+
+### Step 2: Build the Application
+Compile the React code into production-ready static assets:
+```bash
+npm run build
+```
+
+### Step 3: Start the Application
+Run both the Express server and the client together:
+```bash
+npm start
+```
+*Open **[http://localhost:3000](http://localhost:3000)** in your browser.*
+
+---
+
+## ⚡ Configuration & Scripts
+
+All shortcut commands are defined in the root `package.json`:
+- **`npm run install-all`**: Installs root server and sub-client node modules.
+- **`npm run build`**: Compiles frontend JSX assets into `/client/dist`.
+- **`npm run dev`**: Starts concurrently the Node server and the Vite React hot-reloading dev environment.
+- **`PORT=8080 npm start`**: Runs the server on a custom port.
+
+---
+
+## ☁️ Free Cloud Deployment (No CC)
+
+You can host this application completely for free without entering a credit card by hosting the **frontend on Vercel** and the **backend on Hugging Face Spaces**.
+
+### 1. Deploy Backend to Hugging Face Spaces
+Hugging Face Spaces allows you to host Docker containers for free:
+1. Sign up on [Hugging Face](https://huggingface.co/) (Free).
+2. Click **New Space** -> Select **Docker** SDK -> Choose the **Blank** template.
+3. Push your repository to the Hugging Face Space Git remote (or upload the files `server.js`, `package.json`, `package-lock.json`, `database.sql`, and `Dockerfile` via the HF Web interface).
+4. Once built, your backend will be running at:
+   `https://[your-username]-[your-space-name].hf.space`
+
+### 2. Deploy Frontend to Vercel
+Vercel is the easiest place to host static React sites for free:
+1. Sign up on [Vercel](https://vercel.com/) (Free).
+2. Import your GitHub repository or use Vercel CLI.
+3. Configure the Project Settings:
+   - **Root Directory:** `client`
+   - **Framework Preset:** `Vite`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+4. Add the following **Environment Variable**:
+   - Key: `VITE_BACKEND_URL`
+   - Value: `https://[your-username]-[your-space-name].hf.space` *(your Hugging Face Space URL)*
+5. Click **Deploy**.
