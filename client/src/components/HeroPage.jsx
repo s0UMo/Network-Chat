@@ -23,7 +23,7 @@ const HeroPage = ({ onLogin, onRegister, isConnected, rememberMe = true, onToggl
   };
 
   return (
-    <div id="hero-page" className="min-height-screen flex flex-col items-center justify-center p-6 w-full h-full stitch-bg overflow-y-auto">
+    <div id="hero-page" className="min-h-screen flex flex-col items-center justify-center p-6 w-full h-full stitch-bg overflow-y-auto">
       <div className="max-w-md w-full text-center mb-8 animate-fade-in">
         {/* Futuristic Stitch Logo Header */}
         <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-500 via-purple-500 to-pink-500 mb-4 shadow-lg shadow-purple-500/20">

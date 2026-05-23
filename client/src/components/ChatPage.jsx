@@ -54,6 +54,7 @@ const ChatPage = ({
   const messagesContainerRef = useRef(null);
   const isUserScrollingUp = useRef(false);
   const scrollTimeoutRef = useRef(null);
+  const [isUsersListOpen, setIsUsersListOpen] = useState(false);
 
   const handleResetChatClick = () => {
     if (window.confirm("Are you sure you want to reset the entire chat log? This will delete all messages for everyone.")) {
@@ -122,7 +123,7 @@ const ChatPage = ({
   const currentUserInitial = currentUser?.username ? currentUser.username[0].toUpperCase() : 'U';
 
   return (
-    <div id="chat-page" className="flex h-screen w-screen bg-[#07080a] text-slate-100 overflow-hidden font-sans select-none">
+    <div id="chat-page" className="flex h-[100dvh] w-screen bg-[#07080a] text-slate-100 overflow-hidden font-sans select-none relative">
       
       {/* COLUMN 1: LEFT NAVIGATION MENU (SHRUNK TO ICONS ONLY) */}
       <aside className="w-16 bg-[#0c0d12]/95 border-r border-slate-200/5 dark:border-white/5 flex flex-col items-center py-5 px-2.5 justify-between z-20 shrink-0">
@@ -142,7 +143,7 @@ const ChatPage = ({
           <nav className="flex flex-col items-center gap-3 w-full">
             {/* Home Tab */}
             <button
-              onClick={() => setActiveTab('chat')}
+              onClick={() => { setActiveTab('chat'); setIsUsersListOpen(false); }}
               className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all relative ${
                 activeTab === 'chat'
                   ? 'bg-slate-200/10 dark:bg-white/5 text-white'
@@ -160,7 +161,7 @@ const ChatPage = ({
 
             {/* Settings Tab */}
             <button
-              onClick={() => setActiveTab('settings')}
+              onClick={() => { setActiveTab('settings'); setIsUsersListOpen(false); }}
               className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all relative ${
                 activeTab === 'settings'
                   ? 'bg-slate-200/10 dark:bg-white/5 text-white'
@@ -193,13 +194,39 @@ const ChatPage = ({
         </div>
       </aside>
 
+      {/* Backdrop overlay for mobile active users drawer */}
+      {isUsersListOpen && (
+        <div 
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs z-10 md:hidden animate-fade-in"
+          onClick={() => setIsUsersListOpen(false)}
+        />
+      )}
+
       {/* COLUMN 2: MIDDLE ONLINE USERS SIDEBAR */}
-      <section className="w-64 md:w-72 bg-[#13141f]/95 border-r border-slate-200/5 dark:border-white/5 flex flex-col py-5 px-4 shrink-0 z-10">
+      <section className={`
+        ${isUsersListOpen ? 'flex animate-slide-in-left' : 'hidden'} 
+        md:flex 
+        w-64 md:w-72 bg-[#13141f]/95 border-r border-slate-200/5 dark:border-white/5 flex-col py-5 px-4 shrink-0 z-20
+        absolute md:static top-0 bottom-0 left-16 md:left-auto
+        shadow-2xl md:shadow-none h-full
+      `}>
         <div className="flex items-center justify-between mb-5">
           <h3 className="text-sm font-extrabold text-white">Online Users</h3>
-          <span className="text-[10px] bg-slate-200/15 dark:bg-white/5 px-2.5 py-0.5 rounded-full font-bold text-slate-400">
-            {onlineUsers.size}
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] bg-slate-200/15 dark:bg-white/5 px-2.5 py-0.5 rounded-full font-bold text-slate-400">
+              {onlineUsers.size}
+            </span>
+            {/* Mobile close button */}
+            <button
+              onClick={() => setIsUsersListOpen(false)}
+              className="md:hidden text-slate-400 hover:text-white p-1 transition-all"
+              title="Close active users list"
+            >
+              <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         {/* Users List mapping */}
@@ -243,9 +270,21 @@ const ChatPage = ({
         {activeTab === 'chat' ? (
           <>
             {/* Dynamic Chat view */}
-            <header className="h-16 border-b border-slate-200/5 dark:border-white/5 flex items-center justify-between px-6 shrink-0 z-10 bg-[#171822]">
+            <header className="h-16 border-b border-slate-200/5 dark:border-white/5 flex items-center justify-between px-4 md:px-6 shrink-0 z-10 bg-[#171822]">
               <div className="flex flex-col text-left">
-                <h2 className="text-sm font-extrabold text-white">General Network Chat</h2>
+                <div className="flex items-center gap-2">
+                  {/* Mobile active users list toggle button */}
+                  <button
+                    onClick={() => setIsUsersListOpen(!isUsersListOpen)}
+                    className="md:hidden flex items-center justify-center p-1.5 rounded-lg bg-slate-200/10 hover:bg-slate-200/20 text-slate-300 hover:text-white transition-all"
+                    title="Toggle active users list"
+                  >
+                    <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                  </button>
+                  <h2 className="text-sm font-extrabold text-white">General Network Chat</h2>
+                </div>
                 <div className="flex items-center gap-1.5 text-[10px] text-emerald-500 font-semibold mt-0.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   <span>Active now</span>

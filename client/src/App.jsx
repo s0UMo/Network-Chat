@@ -545,7 +545,7 @@ const App = () => {
   };
 
   return (
-    <div className="w-screen h-screen overflow-hidden">
+    <div className="w-screen h-[100dvh] overflow-hidden">
       {/* Toast Notifications */}
       <div id="toast-container" className="fixed top-6 right-6 z-50 flex flex-col gap-2.5 max-w-sm pointer-events-none">
         {toasts.map((toast) => (
