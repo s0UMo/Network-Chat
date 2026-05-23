@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Test - Local Network</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success { background-color: #d4edda; color: #155724; }
+        .warning { background-color: #fff3cd; color: #856404; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .code {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        
+
+    </style>
+</head>
+<body>
+    <h1>🔧 Chat Application Test</h1>
+    
+    <div class="test-card">
+        <h2>📡 Server Status</h2>
+        <div id="server-status" class="status warning">Checking server status...</div>
+        <button onclick="checkServer()">Check Server</button>
+    </div>
+
+    <div class="test-card">
+        <h2>🌐 Network Access</h2>
+        <p>Your local IP address: <strong id="local-ip">Loading...</strong></p>
+        <p>Other devices can access the chat at:</p>
+        <div class="code" id="chat-url">Loading...</div>
+        <button onclick="copyUrl()">Copy URL</button>
+    </div>
+
+    <div class="test-card">
+        <h2>📱 Test Instructions</h2>
+        <ol>
+            <li>Make sure the server is running (you should see "🚀 Local Network Chat Server Started!" in terminal)</li>
+            <li>Copy the URL above and share it with other devices on your network</li>
+            <li>Open the URL on other devices to test the chat</li>
+            <li>Register accounts and start chatting</li>
+            <li>Messages should appear in real-time across all devices</li>
+        </ol>
+        
+
+    </div>
+
+    <div class="test-card">
+        <h2>🔍 Troubleshooting</h2>
+        <ul>
+            <li><strong>Can't connect?</strong> Check if devices are on the same WiFi network</li>
+            <li><strong>Messages not showing?</strong> Look for 🟢 Online status in the chat header</li>
+            <li><strong>Server not starting?</strong> Run <code>npm install</code> first</li>
+            <li><strong>Port blocked?</strong> Try changing port: <code>PORT=8080 npm start</code></li>
+        </ul>
+    </div>
+
+    <script>
+        // Get local IP
+        fetch('/api/status')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('server-status').innerHTML = 
+                    `✅ Server is running! Online users: ${data.onlineUsers}, Total messages: ${data.totalMessages}`;
+                document.getElementById('server-status').className = 'status success';
+            })
+            .catch(error => {
+                document.getElementById('server-status').innerHTML = 
+                    '❌ Server not responding. Make sure to run: npm start';
+                document.getElementById('server-status').className = 'status error';
+            });
+
+        // Get local IP address
+        fetch('/api/status')
+            .then(response => response.json())
+            .then(data => {
+                const localIP = window.location.hostname;
+                document.getElementById('local-ip').textContent = localIP;
+                document.getElementById('chat-url').textContent = `http://${localIP}:3000`;
+            })
+            .catch(error => {
+                document.getElementById('local-ip').textContent = 'Error getting IP';
+                document.getElementById('chat-url').textContent = 'Server not running';
+            });
+
+        function checkServer() {
+            document.getElementById('server-status').innerHTML = 'Checking...';
+            document.getElementById('server-status').className = 'status warning';
+            
+            fetch('/api/status')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('server-status').innerHTML = 
+                        `✅ Server is running! Online users: ${data.onlineUsers}, Total messages: ${data.totalMessages}`;
+                    document.getElementById('server-status').className = 'status success';
+                })
+                .catch(error => {
+                    document.getElementById('server-status').innerHTML = 
+                        '❌ Server not responding. Make sure to run: npm start';
+                    document.getElementById('server-status').className = 'status error';
+                });
+        }
+
+        function copyUrl() {
+            const url = document.getElementById('chat-url').textContent;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('URL copied to clipboard!');
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = url;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('URL copied to clipboard!');
+            });
+        }
+    </script>
+</body>
+</html>
