@@ -10,9 +10,9 @@ const Toast = ({ message, type = 'success', onClose }) => {
   }, [onClose]);
 
   const typeStyles = {
-    success: 'bg-emerald-500 text-white dark:bg-emerald-600/90 dark:border-emerald-500/20',
-    error: 'bg-red-500 text-white dark:bg-red-600/90 dark:border-red-500/20',
-    warning: 'bg-amber-500 text-slate-900 dark:bg-amber-600/90 dark:border-amber-500/20 dark:text-white',
+    success: 'bg-cyber-tertiary text-cyber-on-tertiary border-cyber-tertiary/20 shadow-[0_0_8px_rgba(78,222,163,0.3)]',
+    error: 'bg-cyber-error text-cyber-on-error border-cyber-error/20 shadow-[0_0_8px_rgba(255,180,171,0.3)]',
+    warning: 'bg-cyber-primary-container text-cyber-on-primary-container border-cyber-primary-container/20 shadow-[0_0_8px_rgba(160,120,255,0.3)]',
   };
 
   const icons = {
@@ -22,9 +22,9 @@ const Toast = ({ message, type = 'success', onClose }) => {
   };
 
   return (
-    <div className={`flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border border-transparent backdrop-blur-md animate-slide-in-right ${typeStyles[type]}`}>
-      <span className="font-semibold text-sm">{icons[type]}</span>
-      <span className="text-sm font-medium">{message}</span>
+    <div className={`flex items-center gap-3 px-4 py-3 rounded border backdrop-blur-md animate-slide-in-right ${typeStyles[type]}`}>
+      <span className="font-semibold text-sm font-mono">{icons[type]}</span>
+      <span className="text-xs font-semibold font-sans">{message}</span>
     </div>
   );
 };

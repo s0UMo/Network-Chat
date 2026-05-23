@@ -1,12 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
 @layer base {
   body {
-    @apply font-sans transition-colors duration-300 antialiased overflow-hidden;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    @apply transition-colors duration-300 antialiased overflow-hidden;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    background-color: #0b1326;
   }
 }
 
@@ -21,81 +22,106 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(156, 163, 175, 0.2);
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 9999px;
 }
 
-[data-theme="dark"] ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-}
-
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(156, 163, 175, 0.4);
+  background: rgba(255, 255, 255, 0.15);
 }
 
-/* Theme Backgrounds inspired by Stitch UI mesh gradients */
+/* Theme Backgrounds - Cyber-Luminous mesh gradients */
 .stitch-bg {
-  background-color: var(--bg-primary);
-  background-image: radial-gradient(at 0% 0%, rgba(66, 133, 244, 0.15) 0px, transparent 50%),
-                    radial-gradient(at 100% 0%, rgba(160, 78, 246, 0.12) 0px, transparent 50%),
-                    radial-gradient(at 50% 100%, rgba(226, 68, 183, 0.08) 0px, transparent 50%);
+  background-color: #0b1326;
+  background-image: radial-gradient(at 0% 0%, rgba(160, 120, 255, 0.08) 0px, transparent 50%),
+                    radial-gradient(at 100% 0%, rgba(5, 102, 217, 0.08) 0px, transparent 50%),
+                    radial-gradient(at 50% 100%, rgba(78, 222, 163, 0.05) 0px, transparent 50%);
 }
 
 [data-theme="dark"] {
-  --bg-primary: #0b0d11;
-  --bg-secondary: #14171f;
-  --text-primary: #f5f7fa;
-  --text-secondary: #9ca3af;
-  --border-color: rgba(255, 255, 255, 0.08);
-  --success-color: #10b981;
-  --warning-color: #f59e0b;
-}
-
-[data-theme="light"] {
-  --bg-primary: #f8f9fa;
-  --bg-secondary: #ffffff;
-  --text-primary: #202124;
-  --text-secondary: #5f6368;
-  --border-color: #dadce0;
-  --success-color: #10b981;
-  --warning-color: #f59e0b;
+  --bg-primary: #0b1326;
+  --bg-secondary: #131b2e;
+  --text-primary: #dae2fd;
+  --text-secondary: #cbc3d7;
+  --border-color: #494454;
+  --success-color: #4edea3;
+  --warning-color: #ffb4ab;
 }
 
 /* Glassmorphism Classes */
 .glass-panel {
-  background: rgba(20, 23, 31, 0.6);
-  backdrop-filter: blur(16px);
+  background: rgba(19, 27, 46, 0.7);
+  backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-[data-theme="light"] .glass-panel {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 /* Input Styles */
 .stitch-input {
-  @apply w-full px-4 py-3 rounded-xl border transition-all duration-200 outline-none text-sm;
-  background-color: rgba(20, 23, 31, 0.4);
-  border-color: rgba(255, 255, 255, 0.08);
-  color: #f5f7fa;
-}
-
-[data-theme="light"] .stitch-input {
-  background-color: rgba(255, 255, 255, 0.8);
-  border-color: #dadce0;
-  color: #202124;
+  @apply w-full px-4 py-3 rounded-md border transition-all duration-200 outline-none;
+  background-color: #060e20;
+  border-color: #494454;
+  color: #dae2fd;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
 }
 
 .stitch-input:focus {
-  @apply ring-2 ring-blue-500/20 border-blue-500/50;
-  box-shadow: 0 0 15px rgba(66, 133, 244, 0.15);
+  border-color: #d0bcff;
+  box-shadow: 0 0 12px rgba(208, 188, 255, 0.35);
 }
 
-/* Custom styles for messages own gradient border / outline */
+/* Custom styles for messages own glow/outline */
 .glow-on-hover:hover {
-  box-shadow: 0 0 20px rgba(160, 78, 246, 0.25);
+  box-shadow: 0 0 20px rgba(208, 188, 255, 0.25);
+}
+
+/* Cyber-Luminous Typography classes */
+.font-display-lg {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 56px;
+  letter-spacing: -0.02em;
+}
+.font-headline-lg {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+}
+.font-headline-lg-mobile {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+}
+.font-body-md {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+.font-label-caps {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.font-status-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+/* Ambient glow effects */
+.glow-tertiary {
+  box-shadow: 0 0 8px rgba(78, 222, 163, 0.6);
+}
+.glow-primary {
+  box-shadow: 0 0 12px rgba(208, 188, 255, 0.35);
 }
 
 /* Markdown styling inside chat bubbles */
@@ -107,21 +133,22 @@
 }
 .markdown-content strong {
   font-weight: 800;
-  color: inherit; /* Inherits white for own, slate for other */
+  color: inherit;
 }
 .markdown-content em {
   font-style: italic;
 }
 .markdown-content code {
-  background-color: rgba(0, 0, 0, 0.25);
+  background-color: rgba(6, 14, 32, 0.6);
   padding: 0.1rem 0.25rem;
   border-radius: 0.25rem;
-  font-family: monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 0.85em;
-  color: #f43f5e;
+  color: #ffb4ab;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .markdown-content pre {
-  background-color: #0c0d12;
+  background-color: #060e20;
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 0.5rem;
   padding: 0.6rem;
@@ -132,16 +159,17 @@
   background-color: transparent;
   padding: 0;
   border-radius: 0;
-  color: #cbd5e1;
+  color: #cbc3d7;
   font-size: 0.9em;
+  border: none;
 }
 .markdown-content a {
-  color: #60a5fa;
+  color: #adc6ff;
   text-decoration: underline;
   font-weight: 600;
 }
 .markdown-content a:hover {
-  color: #93c5fd;
+  color: #d8e2ff;
 }
 .markdown-content ul, .markdown-content ol {
   margin-left: 1.1rem;
