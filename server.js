@@ -67,10 +67,7 @@ const broadcastOnlineUsers = () => {
     io.emit('online_users', onlineUsersList);
 };
 
-// Serve test page
-app.get('/test', (req, res) => {
-    res.sendFile(path.join(__dirname, 'test-chat.html'));
-});
+
 
 // Fallback all other client requests to React HTML entrypoint
 app.get('*', (req, res) => {
